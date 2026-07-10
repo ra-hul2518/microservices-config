@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: user-service
+
+
+  mongodb:
+    uri: mongodb://localhost:27017/userdb
+    auto-index-creation: true
+
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/userdb
+#    username: rahul
+#    password: pandey
+#  jpa:
+#    database: POSTGRESQL
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: update
+#    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+server:
+  port: 8082
+
+
+
