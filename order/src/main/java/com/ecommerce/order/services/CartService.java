@@ -1,6 +1,10 @@
 package com.ecommerce.order.services;
 
+import com.ecommerce.order.clients.ProductServiceClient;
+import com.ecommerce.order.clients.UserServiceClient;
 import com.ecommerce.order.dto.CartItemRequest;
+import com.ecommerce.order.dto.ProductResponse;
+import com.ecommerce.order.dto.UserResponse;
 import com.ecommerce.order.models.CartItem;
 //import com.ecommerce.order.models.Product;
 //import com.app.ecom.model.User;
@@ -21,19 +25,21 @@ import java.util.Optional;
 public class CartService {
 //    private final ProductRepository productRepository;
     private final CartItemRepository cartItemRepository;
+    private final ProductServiceClient productServiceClient;
+    private final UserServiceClient userServiceClient;
 //    private final UserRepository userRepository;
 
     public boolean addToCart(String userId, CartItemRequest request) {
-//        Optional<Product> productOpt=productRepository.findById(request.getProductId());
-//        if(productOpt.isEmpty())return false;
+        ProductResponse productResponse =productServiceClient.getProductDetails(request.getProductId());
+        if(productResponse==null)return false;
 //
-//        Product product=productOpt.get();
-//        if(product.getStockQuantity()<request.getQuantity())
-//            return false;
+
+        if(productResponse.getStockQuantity()<request.getQuantity())
+            return false;
 //
-//        Optional<User>userOpt=userRepository.findById(Long.valueOf(userId));
-//        if(userOpt.isEmpty())return false;
-//        User user=userOpt.get();
+        UserResponse userResponse=userServiceClient.getUserDetails(userId);
+        if(userResponse==null)return false;
+
 
         CartItem existingCartItem=cartItemRepository.findByUserIdAndProductId(userId, String.valueOf(request.getProductId()));
         if(existingCartItem!=null){
@@ -44,8 +50,8 @@ public class CartService {
         else{
             CartItem cartItem=new CartItem();
             cartItem.setQuantity(request.getQuantity());
-            cartItem.setProductId(request.getProductId());
-            cartItem.setUserId(Long.valueOf(userId));
+            cartItem.setProductId(String.valueOf(request.getProductId()));
+            cartItem.setUserId(userId);
             cartItem.setPrice(BigDecimal.valueOf(1000));
             cartItemRepository.save(cartItem);
 

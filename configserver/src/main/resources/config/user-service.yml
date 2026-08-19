@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: user-service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+  mongodb:
+    uri: ${MONGO_URI}
+    auto-index-creation: true
+
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/userdb
+#    username: rahul
+#    password: pandey
+#  jpa:
+#    database: POSTGRESQL
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: update
+#    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+server:
+  port: 8082
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true

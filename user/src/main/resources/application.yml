@@ -3,9 +3,8 @@ spring:
     name: user-service
 
 
-  mongodb:
-    uri: mongodb://localhost:27017/userdb
-    auto-index-creation: true
+  config:
+    import: optional:configserver:http://localhost:8888
 
 #  datasource:
 #    url: jdbc:postgresql://localhost:5432/userdb
@@ -16,11 +15,10 @@ spring:
 #    show-sql: true
 #    hibernate:
 #      ddl-auto: update
-#    database-platform: org.hibernate.dialect.PostgreSQLDialect
-
-
-server:
-  port: 8082
-
+##    database-platform: org.hibernate.dialect.PostgreSQLDialect
+#
+#
+#server:
+#  port: 8082
 
 

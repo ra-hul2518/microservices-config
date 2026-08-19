@@ -20,8 +20,8 @@ public class CartItem {
     private Long id;
 
     //temp
-    private Long userId;
-    private Long productId;
+    private String userId;
+    private String productId;
 //    @ManyToOne
 //    @JoinColumn(name="user_id",nullable = false)
 //    @JsonBackReference
